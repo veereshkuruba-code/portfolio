@@ -14,6 +14,14 @@ export const Navbar: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
+    document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+    document.querySelector('meta[name="theme-color"]')?.setAttribute(
+      'content',
+      isDark ? '#0F0F12' : '#F5F2EA'
+    );
+  }, [isDark]);
+
+  useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 50);
 
@@ -52,7 +60,7 @@ export const Navbar: React.FC = () => {
       className={cn(
         'fixed top-0 w-full z-50 transition-all duration-300',
         scrolled
-          ? 'bg-slate-900/80 backdrop-blur-md border-b border-slate-700/50'
+          ? 'bg-surface/90 backdrop-blur-md border-b border-hairline'
           : 'bg-transparent'
       )}
     >
@@ -78,8 +86,8 @@ export const Navbar: React.FC = () => {
                   className={cn(
                     'px-3 py-2 rounded-lg transition-colors',
                     activeSection === link.href.slice(1)
-                      ? 'text-cyan-400 bg-cyan-400/10'
-                      : 'text-slate-300 hover:text-cyan-400'
+                      ? 'text-champagne bg-champagne/10'
+                      : 'text-slate-300 hover:text-champagne'
                   )}
                   onClick={() => setActiveSection(link.href.slice(1))}
                 >
@@ -95,14 +103,14 @@ export const Navbar: React.FC = () => {
             <motion.button
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
-              onClick={() => setIsDark(!isDark)}
-              className="p-2 rounded-lg hover:bg-slate-800 transition-colors"
-              aria-label="Toggle theme"
+              onClick={() => setIsDark((current) => !current)}
+              className="p-2 rounded-lg text-silver hover:bg-surface-raised transition-colors"
+              aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
             >
               {isDark ? (
-                <Moon size={18} className="text-slate-400" />
+                <Sun size={18} />
               ) : (
-                <Sun size={18} className="text-slate-400" />
+                <Moon size={18} />
               )}
             </motion.button>
 
@@ -111,7 +119,7 @@ export const Navbar: React.FC = () => {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               onClick={handleDownloadResume}
-              className="hidden sm:flex items-center gap-2 px-4 py-2 rounded-lg bg-cyan-500/10 text-cyan-400 border border-cyan-500/50 hover:bg-cyan-500/20 transition-colors"
+              className="hidden sm:flex items-center gap-2 px-4 py-2 rounded-lg bg-champagne/10 text-champagne border border-champagne/40 hover:bg-champagne/15 transition-colors"
             >
               <Download size={16} />
               <span className="text-sm">Resume</span>
@@ -122,7 +130,7 @@ export const Navbar: React.FC = () => {
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
               onClick={() => setIsOpen(!isOpen)}
-              className="md:hidden p-2 rounded-lg hover:bg-slate-800"
+              className="md:hidden p-2 rounded-lg text-silver hover:bg-surface-raised"
               aria-label="Toggle menu"
             >
               {isOpen ? (
@@ -140,7 +148,7 @@ export const Navbar: React.FC = () => {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden border-t border-slate-700/50"
+            className="md:hidden border-t border-hairline"
           >
             <div className="px-2 py-4 space-y-2">
               {NAVIGATION_LINKS.map((link) => (
@@ -150,8 +158,8 @@ export const Navbar: React.FC = () => {
                   className={cn(
                     'block px-3 py-2 rounded-lg transition-colors',
                     activeSection === link.href.slice(1)
-                      ? 'text-cyan-400 bg-cyan-400/10'
-                      : 'text-slate-300 hover:text-cyan-400'
+                      ? 'text-champagne bg-champagne/10'
+                      : 'text-slate-300 hover:text-champagne'
                   )}
                   onClick={() => {
                     setActiveSection(link.href.slice(1));
@@ -165,7 +173,7 @@ export const Navbar: React.FC = () => {
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={handleDownloadResume}
-                className="w-full mt-4 flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-cyan-500/10 text-cyan-400 border border-cyan-500/50 hover:bg-cyan-500/20"
+                className="w-full mt-4 flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-champagne/10 text-champagne border border-champagne/40 hover:bg-champagne/15"
               >
                 <Download size={16} />
                 Download Resume

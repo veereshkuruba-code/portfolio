@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
+import { MotionProvider } from '@/components/MotionProvider';
 import { profileData } from '@/data/profile';
 import './globals.css';
 
@@ -45,22 +46,24 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className="scroll-smooth" data-theme="dark">
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#0f172a" />
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' font-weight='bold' fill='%230ea5e9'>V</text></svg>" />
+        <meta name="theme-color" content="#0F0F12" />
+        <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' font-weight='bold' fill='%23C9A96E'>V</text></svg>" />
       </head>
-      <body className="bg-gradient-to-b from-slate-900 via-slate-900 to-slate-800 text-slate-100">
-        <a href="#main" className="skip-to-main">
-          Skip to main content
-        </a>
-        <Navbar />
-        <main id="main" role="main">
-          {children}
-        </main>
-        <Footer />
+      <body className="bg-canvas text-foreground">
+        <MotionProvider>
+          <a href="#main" className="skip-to-main">
+            Skip to main content
+          </a>
+          <Navbar />
+          <main id="main" role="main">
+            {children}
+          </main>
+          <Footer />
+        </MotionProvider>
       </body>
     </html>
   );

@@ -5,6 +5,15 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronDown, ExternalLink } from 'lucide-react';
 import { projects } from '@/data/projects';
 import { AnimatedContainer } from '@/components/animations/AnimatedContainer';
+import { SpotlightCard } from '@/components/SpotlightCard';
+import { TechnologyBadge } from '@/components/TechnologyBadge';
+
+const architectureFlows: Record<string, string[]> = {
+  Nimble: ['Client', 'API Gateway', 'Kafka Outbox', 'LMS'],
+  GLOW: ['React workflow', 'Spring Boot', 'SQL Server'],
+  'Enterprise SSO & Identity Provider': ['Client applications', 'Identity Provider', 'OAuth / OIDC / SAML', 'Redis Pub/Sub'],
+  'AI-Powered Loan Document Intelligence': ['S3 / SQS ingestion', 'PDF processing', 'Embeddings', 'PostgreSQL / pgvector'],
+};
 
 export const Projects: React.FC = () => {
   const [expandedId, setExpandedId] = useState<number | null>(null);
@@ -15,7 +24,6 @@ export const Projects: React.FC = () => {
     : projects;
 
   const categories = [...new Set(projects.map((p) => p.category))];
-  const isFeatured = (featured: boolean) => featured ? 'featured' : 'standard';
 
   return (
     <section
@@ -24,14 +32,14 @@ export const Projects: React.FC = () => {
     >
       {/* Background */}
       <div className="absolute inset-0 -z-10 opacity-20">
-        <div className="absolute top-20 right-0 w-96 h-96 bg-violet-500/10 rounded-full blur-3xl" />
+        <div className="absolute top-20 right-0 w-96 h-96 bg-lavender/5 rounded-full blur-3xl" />
       </div>
 
       <AnimatedContainer variant="slideUp" className="mb-16">
         <h2 className="text-4xl md:text-5xl font-bold mb-4">
           Featured Projects
         </h2>
-        <div className="w-12 h-1 bg-gradient-to-r from-cyan-500 to-violet-500 rounded-full mb-6" />
+        <div className="w-12 h-1 bg-gradient-to-r from-champagne to-espresso rounded-full mb-6" />
 
         {/* Category filter */}
         <div className="flex flex-wrap gap-2">
@@ -39,13 +47,14 @@ export const Projects: React.FC = () => {
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             onClick={() => setCategoryFilter(null)}
-            className={`px-4 py-2 rounded-lg transition-all ${
+            className={`relative isolate rounded-lg px-4 py-2 transition-colors ${
               categoryFilter === null
-                ? 'bg-cyan-500 text-dark-900 font-semibold'
-                : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                ? 'text-ink font-semibold'
+                : 'text-slate-300 hover:text-foreground'
             }`}
           >
-            All Projects
+            {categoryFilter === null && <motion.span layoutId="project-category" className="absolute inset-0 z-0 rounded-lg bg-button-gold" transition={{ type: 'spring', stiffness: 380, damping: 30 }} />}
+            <span className="relative z-10">All Projects</span>
           </motion.button>
           {categories.map((category) => (
             <motion.button
@@ -53,13 +62,14 @@ export const Projects: React.FC = () => {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               onClick={() => setCategoryFilter(category)}
-              className={`px-4 py-2 rounded-lg transition-all ${
+              className={`relative isolate rounded-lg px-4 py-2 transition-colors ${
                 categoryFilter === category
-                  ? 'bg-cyan-500 text-dark-900 font-semibold'
-                  : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                  ? 'text-ink font-semibold'
+                  : 'text-slate-300 hover:text-foreground'
               }`}
             >
-              {category}
+              {categoryFilter === category && <motion.span layoutId="project-category" className="absolute inset-0 z-0 rounded-lg bg-button-gold" transition={{ type: 'spring', stiffness: 380, damping: 30 }} />}
+              <span className="relative z-10">{category}</span>
             </motion.button>
           ))}
         </div>
@@ -73,12 +83,13 @@ export const Projects: React.FC = () => {
             variant="slideUp"
             delay={index * 0.1}
           >
-            <motion.div
-              className={`glass-dark rounded-xl border transition-all ${
+            <motion.div whileHover={{ y: -4 }} transition={{ duration: 0.2 }}>
+              <SpotlightCard
+                className={`glass-dark rounded-xl border transition-all ${
                 project.featured
-                  ? 'border-cyan-500/50 hover:border-cyan-500 shadow-lg shadow-cyan-500/10'
-                  : 'border-slate-700/50 hover:border-slate-600'
-              }`}
+                  ? 'border-champagne/40 hover:border-champagne shadow-md shadow-black/10'
+                  : 'border-hairline hover:border-silver/50'
+              } rounded-xl`}
             >
               <div className="p-6">
                 {/* Header */}
@@ -95,12 +106,12 @@ export const Projects: React.FC = () => {
                           {project.name}
                         </h3>
                         {project.featured && (
-                          <span className="px-2 py-1 rounded text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/50">
+                          <span className="px-2 py-1 rounded text-xs font-semibold bg-champagne/10 text-champagne border border-champagne/30">
                             Featured
                           </span>
                         )}
                       </div>
-                      <p className="text-lg text-cyan-400 mb-1">
+                      <p className="text-lg text-champagne mb-1">
                         {project.subtitle}
                       </p>
                       <p className="text-sm text-slate-500">{project.year}</p>
@@ -113,7 +124,7 @@ export const Projects: React.FC = () => {
                     >
                       <ChevronDown
                         size={24}
-                        className="text-cyan-400"
+                        className="text-champagne"
                       />
                     </motion.div>
                   </div>
@@ -129,15 +140,14 @@ export const Projects: React.FC = () => {
                       .slice(0, 2)
                       .flatMap(([, techs]) => techs.slice(0, 3))
                       .map((tech, i) => (
-                        <span
+                        <TechnologyBadge
                           key={i}
-                          className="px-2 py-1 text-xs rounded bg-slate-800/50 text-slate-400 border border-slate-700/50"
-                        >
-                          {tech}
-                        </span>
+                          label={tech}
+                          className="px-2 py-1 text-xs rounded bg-surface-raised/50 text-slate-400 border border-hairline"
+                        />
                       ))}
                     {Object.values(project.technologies).flat().length > 6 && (
-                      <span className="px-2 py-1 text-xs rounded bg-slate-800/50 text-slate-400 border border-slate-700/50">
+                      <span className="px-2 py-1 text-xs rounded bg-surface-raised/50 text-slate-400 border border-hairline">
                         +{Object.values(project.technologies).flat().length - 6} more
                       </span>
                     )}
@@ -150,9 +160,9 @@ export const Projects: React.FC = () => {
                     {project.impact.slice(0, 3).map((impact, i) => (
                       <div
                         key={i}
-                        className="bg-cyan-500/5 rounded-lg p-3 border border-cyan-500/20"
+                        className="bg-champagne/[0.04] rounded-lg p-3 border border-champagne/15"
                       >
-                        <p className="text-sm text-cyan-300 font-semibold">
+                        <p className="text-sm text-champagne font-semibold">
                           {impact}
                         </p>
                       </div>
@@ -172,6 +182,20 @@ export const Projects: React.FC = () => {
                     className="border-t border-slate-700/50"
                   >
                     <div className="p-6 space-y-6">
+                      {architectureFlows[project.name] && (
+                        <div className="rounded-xl border border-champagne/15 bg-champagne/[0.03] p-4">
+                                  <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-champagne">Architecture preview</p>
+                          <div className="flex flex-wrap items-center gap-2">
+                            {architectureFlows[project.name].map((step, stepIndex) => (
+                              <React.Fragment key={step}>
+                                {stepIndex > 0 && <span aria-hidden="true" className="text-espresso">→</span>}
+                                <TechnologyBadge label={step} className="rounded-md border border-hairline bg-surface-raised/40 px-2.5 py-1.5 text-xs text-slate-300" />
+                              </React.Fragment>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+
                       {/* Full description */}
                       <div>
                         <h4 className="font-semibold text-slate-100 mb-2">
@@ -194,7 +218,7 @@ export const Projects: React.FC = () => {
                                 key={i}
                                 className="flex items-start gap-2 text-slate-400"
                               >
-                                <span className="text-cyan-400 font-bold mt-1">
+                                <span className="text-champagne font-bold mt-1">
                                   ✓
                                 </span>
                                 <span>{impact}</span>
@@ -213,17 +237,16 @@ export const Projects: React.FC = () => {
                           {Object.entries(project.technologies).map(
                             ([category, techs]) => (
                               <div key={category}>
-                                <p className="text-sm text-cyan-400 font-semibold mb-2 capitalize">
+                                <p className="text-sm text-champagne font-semibold mb-2 capitalize">
                                   {category}
                                 </p>
                                 <div className="flex flex-wrap gap-2">
                                   {techs.map((tech, i) => (
-                                    <span
+                                    <TechnologyBadge
                                       key={i}
-                                      className="px-3 py-1 text-sm rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/30"
-                                    >
-                                      {tech}
-                                    </span>
+                                      label={tech}
+                                      className="px-3 py-1 text-sm rounded-full bg-champagne/10 text-champagne border border-champagne/25"
+                                    />
                                   ))}
                                 </div>
                               </div>
@@ -243,7 +266,7 @@ export const Projects: React.FC = () => {
                               key={i}
                               className="flex gap-3 text-slate-400"
                             >
-                              <span className="text-violet-400 font-bold flex-shrink-0">
+                              <span className="text-espresso font-bold flex-shrink-0">
                                 •
                               </span>
                               <span>{contribution}</span>
@@ -261,7 +284,7 @@ export const Projects: React.FC = () => {
                               href={url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="flex items-center gap-2 px-4 py-2 rounded-lg bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 hover:border-cyan-500/60 hover:bg-cyan-500/20 transition-colors"
+                              className="flex items-center gap-2 px-4 py-2 rounded-lg bg-champagne/10 text-champagne border border-champagne/25 hover:border-champagne/50 hover:bg-champagne/15 transition-colors"
                             >
                               <span className="capitalize">{key}</span>
                               <ExternalLink size={14} />
@@ -273,6 +296,7 @@ export const Projects: React.FC = () => {
                   </motion.div>
                 )}
               </AnimatePresence>
+              </SpotlightCard>
             </motion.div>
           </AnimatedContainer>
         ))}

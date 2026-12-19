@@ -1,8 +1,8 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, Phone, Linkedin, Github, AlertCircle, CheckCircle } from 'lucide-react';
+import { Mail, Phone, Linkedin, Github, AlertCircle, CheckCircle, Copy } from 'lucide-react';
 import { profileData } from '@/data/profile';
 import { AnimatedContainer } from '@/components/animations/AnimatedContainer';
 
@@ -24,6 +24,23 @@ export const Contact: React.FC = () => {
   });
   const [status, setStatus] = useState<FormStatus>('idle');
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'error'>('idle');
+  const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => () => {
+    if (copyTimer.current) clearTimeout(copyTimer.current);
+  }, []);
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(profileData.email);
+      setCopyStatus('copied');
+      if (copyTimer.current) clearTimeout(copyTimer.current);
+      copyTimer.current = setTimeout(() => setCopyStatus('idle'), 2000);
+    } catch {
+      setCopyStatus('error');
+    }
+  };
 
   const validateForm = (): boolean => {
     const newErrors: Record<string, string> = {};
@@ -102,7 +119,7 @@ export const Contact: React.FC = () => {
     >
       {/* Background */}
       <div className="absolute inset-0 -z-10 opacity-20">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-violet-500/10 rounded-full blur-3xl" />
+        <div className="absolute top-0 right-0 w-96 h-96 bg-lavender/5 rounded-full blur-3xl" />
       </div>
 
       <AnimatedContainer variant="slideUp" className="text-center mb-16">
@@ -117,35 +134,42 @@ export const Contact: React.FC = () => {
       <div className="grid md:grid-cols-3 gap-8 mb-16">
         {/* Contact methods */}
         <AnimatedContainer variant="slideInLeft" delay={0.1}>
-          <div className="glass rounded-xl p-6 border border-slate-700/50 h-full flex flex-col justify-between">
+          <div className="glass rounded-xl p-6 border border-hairline h-full flex flex-col justify-between">
             <div>
               <h3 className="text-xl font-bold text-slate-100 mb-6">
                 Get in touch
               </h3>
               <div className="space-y-4">
                 {/* Email */}
-                <a
-                  href={`mailto:${profileData.email}`}
-                  className="flex items-start gap-4 p-3 rounded-lg hover:bg-cyan-500/5 transition-colors group"
-                >
-                  <Mail className="text-cyan-400 flex-shrink-0 group-hover:scale-110 transition-transform" size={20} />
-                  <div>
+                <div className="flex items-start gap-3 p-3 rounded-lg hover:bg-champagne/[0.05] transition-colors group">
+                  <Mail className="mt-1 text-champagne flex-shrink-0 group-hover:scale-110 transition-transform" size={20} />
+                  <div className="min-w-0 flex-1">
                     <p className="text-sm text-slate-500 font-medium">Email</p>
-                    <p className="text-slate-300 hover:text-cyan-400 transition-colors truncate">
+                    <a href={`mailto:${profileData.email}`} className="block text-slate-300 hover:text-champagne transition-colors break-all">
                       {profileData.email}
-                    </p>
+                    </a>
                   </div>
-                </a>
+                  <button
+                    type="button"
+                    onClick={copyEmail}
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-hairline px-2 py-1 text-xs text-slate-300 transition-colors hover:border-champagne/40 hover:text-champagne focus:border-champagne/60 focus:ring-1 focus:ring-champagne/30"
+                    aria-label="Copy email address"
+                  >
+                    {copyStatus === 'copied' ? <CheckCircle size={14} /> : <Copy size={14} />}
+                    {copyStatus === 'copied' ? 'Copied!' : 'Copy'}
+                  </button>
+                </div>
+                {copyStatus === 'error' && <p role="status" className="px-3 text-xs text-rose-300">Could not copy email. Please copy the address above.</p>}
 
                 {/* Phone */}
                 <a
                   href={`tel:${profileData.phone}`}
-                  className="flex items-start gap-4 p-3 rounded-lg hover:bg-cyan-500/5 transition-colors group"
+                  className="flex items-start gap-4 p-3 rounded-lg hover:bg-champagne/[0.05] transition-colors group"
                 >
-                  <Phone className="text-cyan-400 flex-shrink-0 group-hover:scale-110 transition-transform" size={20} />
+                  <Phone className="text-champagne flex-shrink-0 group-hover:scale-110 transition-transform" size={20} />
                   <div>
                     <p className="text-sm text-slate-500 font-medium">Phone</p>
-                    <p className="text-slate-300 hover:text-cyan-400 transition-colors">
+                    <p className="text-slate-300 hover:text-champagne transition-colors">
                       {profileData.phone}
                     </p>
                   </div>
@@ -156,12 +180,12 @@ export const Contact: React.FC = () => {
                   href={profileData.socials.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-start gap-4 p-3 rounded-lg hover:bg-cyan-500/5 transition-colors group"
+                  className="flex items-start gap-4 p-3 rounded-lg hover:bg-champagne/[0.05] transition-colors group"
                 >
-                  <Linkedin className="text-cyan-400 flex-shrink-0 group-hover:scale-110 transition-transform" size={20} />
+                  <Linkedin className="text-champagne flex-shrink-0 group-hover:scale-110 transition-transform" size={20} />
                   <div>
                     <p className="text-sm text-slate-500 font-medium">LinkedIn</p>
-                    <p className="text-slate-300 hover:text-cyan-400 transition-colors truncate">
+                    <p className="text-slate-300 hover:text-champagne transition-colors truncate">
                       Visit my profile
                     </p>
                   </div>
@@ -172,12 +196,12 @@ export const Contact: React.FC = () => {
                   href={profileData.socials.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-start gap-4 p-3 rounded-lg hover:bg-cyan-500/5 transition-colors group"
+                  className="flex items-start gap-4 p-3 rounded-lg hover:bg-champagne/[0.05] transition-colors group"
                 >
-                  <Github className="text-cyan-400 flex-shrink-0 group-hover:scale-110 transition-transform" size={20} />
+                  <Github className="text-champagne flex-shrink-0 group-hover:scale-110 transition-transform" size={20} />
                   <div>
                     <p className="text-sm text-slate-500 font-medium">GitHub</p>
-                    <p className="text-slate-300 hover:text-cyan-400 transition-colors truncate">
+                    <p className="text-slate-300 hover:text-champagne transition-colors truncate">
                       Check my projects
                     </p>
                   </div>
@@ -186,8 +210,8 @@ export const Contact: React.FC = () => {
             </div>
 
             {/* Status badge */}
-            <div className="mt-6 p-4 rounded-lg bg-green-500/10 border border-green-500/50">
-              <p className="text-sm text-green-400 font-medium">
+            <div className="mt-6 p-4 rounded-lg bg-lavender/10 border border-lavender/30">
+              <p className="text-sm text-lavender font-medium">
                 ✓ Available for opportunities
               </p>
             </div>
@@ -198,19 +222,19 @@ export const Contact: React.FC = () => {
         <AnimatedContainer variant="slideUp" delay={0.2} className="md:col-span-2">
           <form
             onSubmit={handleSubmit}
-            className="glass-dark rounded-xl p-8 border border-slate-700/50 space-y-5"
+            className="glass-dark rounded-xl p-8 border border-hairline space-y-5"
           >
             {/* Status messages */}
             {status === 'success' && (
               <motion.div
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="p-4 rounded-lg bg-green-500/10 border border-green-500/50 flex items-start gap-3"
+                className="p-4 rounded-lg bg-lavender/10 border border-lavender/30 flex items-start gap-3"
               >
-                <CheckCircle className="text-green-400 flex-shrink-0 mt-0.5" size={20} />
+                <CheckCircle className="text-lavender flex-shrink-0 mt-0.5" size={20} />
                 <div>
-                  <p className="text-green-400 font-semibold">Message sent!</p>
-                  <p className="text-green-300 text-sm">Thanks for reaching out. I'll get back to you soon.</p>
+                  <p className="text-lavender font-semibold">Message sent!</p>
+                  <p className="text-slate-300 text-sm">Thanks for reaching out. I'll get back to you soon.</p>
                 </div>
               </motion.div>
             )}
@@ -242,8 +266,8 @@ export const Contact: React.FC = () => {
                 placeholder="Your name"
                 className={`w-full px-4 py-2 rounded-lg bg-slate-900/50 border transition-all focus:outline-none ${
                   errors.name
-                    ? 'border-red-500 focus:border-red-500'
-                    : 'border-slate-700 focus:border-cyan-500'
+                    ? 'border-red-500 focus:border-red-500 focus:ring-1 focus:ring-red-500/30'
+                    : 'border-hairline focus:border-champagne/60 focus:ring-1 focus:ring-champagne/30'
                 } text-slate-100 placeholder-slate-500`}
               />
               {errors.name && (
@@ -264,8 +288,8 @@ export const Contact: React.FC = () => {
                 placeholder="your@email.com"
                 className={`w-full px-4 py-2 rounded-lg bg-slate-900/50 border transition-all focus:outline-none ${
                   errors.email
-                    ? 'border-red-500 focus:border-red-500'
-                    : 'border-slate-700 focus:border-cyan-500'
+                    ? 'border-red-500 focus:border-red-500 focus:ring-1 focus:ring-red-500/30'
+                    : 'border-hairline focus:border-champagne/60 focus:ring-1 focus:ring-champagne/30'
                 } text-slate-100 placeholder-slate-500`}
               />
               {errors.email && (
@@ -286,8 +310,8 @@ export const Contact: React.FC = () => {
                 placeholder="What's this about?"
                 className={`w-full px-4 py-2 rounded-lg bg-slate-900/50 border transition-all focus:outline-none ${
                   errors.subject
-                    ? 'border-red-500 focus:border-red-500'
-                    : 'border-slate-700 focus:border-cyan-500'
+                    ? 'border-red-500 focus:border-red-500 focus:ring-1 focus:ring-red-500/30'
+                    : 'border-hairline focus:border-champagne/60 focus:ring-1 focus:ring-champagne/30'
                 } text-slate-100 placeholder-slate-500`}
               />
               {errors.subject && (
@@ -308,8 +332,8 @@ export const Contact: React.FC = () => {
                 rows={5}
                 className={`w-full px-4 py-2 rounded-lg bg-slate-900/50 border transition-all focus:outline-none resize-none ${
                   errors.message
-                    ? 'border-red-500 focus:border-red-500'
-                    : 'border-slate-700 focus:border-cyan-500'
+                    ? 'border-red-500 focus:border-red-500 focus:ring-1 focus:ring-red-500/30'
+                    : 'border-hairline focus:border-champagne/60 focus:ring-1 focus:ring-champagne/30'
                 } text-slate-100 placeholder-slate-500`}
               />
               {errors.message && (
@@ -323,7 +347,7 @@ export const Contact: React.FC = () => {
               whileTap={{ scale: 0.98 }}
               disabled={status === 'loading'}
               type="submit"
-              className="w-full px-6 py-3 rounded-lg bg-gradient-to-r from-cyan-500 to-violet-500 text-white font-semibold hover:shadow-lg hover:shadow-cyan-500/50 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+              className="w-full px-6 py-3 rounded-lg bg-button-gold text-ink font-semibold hover:bg-[#D4AF37] hover:shadow-md hover:shadow-champagne/10 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
             >
               {status === 'loading' ? 'Sending...' : 'Send Message'}
             </motion.button>

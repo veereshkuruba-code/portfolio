@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
 import { AnimatedContainer } from '@/components/animations/AnimatedContainer';
+import { SpotlightCard } from '@/components/SpotlightCard';
 
 const EXPERIENCE_DATA = [
   {
@@ -36,7 +37,6 @@ const EXPERIENCE_DATA = [
       'Applied Outbox Pattern for guaranteed message delivery',
       'Designed Saga pattern for distributed transactions across services',
       'Built event sourcing for audit trails and business intelligence',
-      'Implemented CDC (Change Data Capture) for real-time data synchronization',
     ],
   },
   {
@@ -83,6 +83,19 @@ const EXPERIENCE_DATA = [
       'Mentored junior engineers on microservices and system design patterns',
     ],
   },
+  {
+    id: 8,
+    title: 'Collaboration & Delivery',
+    items: [
+      'Partnered with product and business analysts to gather requirements and translate lending rules into technical specifications',
+      'Contributed to sprint planning, backlog grooming, and Agile/Scrum ceremonies',
+      'Worked with QA teams on test case reviews, API contract verification, defect triage, and UAT support',
+      'Coordinated with DevOps and platform teams on CI/CD deployments, environment setup, production releases, and incident troubleshooting',
+      'Defined API contracts and OpenAPI specifications with frontend engineers',
+      'Reviewed query plans and schema changes with database engineers',
+      'Contributed to code reviews, junior engineer mentoring, root cause analysis, and performance tuning',
+    ],
+  },
 ];
 
 export const Experience: React.FC = () => {
@@ -95,7 +108,7 @@ export const Experience: React.FC = () => {
     >
       {/* Background */}
       <div className="absolute inset-0 -z-10 opacity-20">
-        <div className="absolute bottom-0 left-0 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl" />
+        <div className="absolute bottom-0 left-0 w-96 h-96 bg-champagne/5 rounded-full blur-3xl" />
       </div>
 
       <AnimatedContainer variant="slideUp" className="mb-16">
@@ -105,7 +118,7 @@ export const Experience: React.FC = () => {
         <p className="text-lg text-slate-400 mb-4">
           Craft Silicon Pvt. Ltd. | Software Development Engineer
         </p>
-        <div className="w-12 h-1 bg-gradient-to-r from-cyan-500 to-violet-500 rounded-full" />
+        <div className="w-12 h-1 bg-gradient-to-r from-champagne to-espresso rounded-full" />
       </AnimatedContainer>
 
       {/* Timeline */}
@@ -126,10 +139,10 @@ export const Experience: React.FC = () => {
                 }
                 className="w-full text-left"
               >
-                <div className="glass hover:glass-dark rounded-xl p-6 transition-all cursor-pointer border border-slate-700/50 hover:border-cyan-500/50 group">
+                <SpotlightCard className="glass hover:glass-dark rounded-xl p-6 transition-all cursor-pointer border border-hairline hover:border-champagne/40 group">
                   <div className="flex items-center justify-between">
                     <div className="flex-1">
-                      <h3 className="text-xl font-semibold text-slate-100 group-hover:text-cyan-400 transition-colors">
+                      <h3 className="text-xl font-semibold text-slate-100 group-hover:text-champagne transition-colors">
                         {category.title}
                       </h3>
                       <p className="text-sm text-slate-500 mt-1">
@@ -144,11 +157,11 @@ export const Experience: React.FC = () => {
                     >
                       <ChevronDown
                         size={24}
-                        className="text-cyan-400 group-hover:text-cyan-300"
+                        className="text-champagne group-hover:text-lavender"
                       />
                     </motion.div>
                   </div>
-                </div>
+                </SpotlightCard>
               </motion.button>
 
               <AnimatePresence>
@@ -158,7 +171,7 @@ export const Experience: React.FC = () => {
                     animate={{ opacity: 1, height: 'auto' }}
                     exit={{ opacity: 0, height: 0 }}
                     transition={{ duration: 0.3 }}
-                    className="mt-2 ml-4 border-l-2 border-cyan-500/30"
+                    className="mt-2 ml-4 border-l-2 border-champagne/30"
                   >
                     <ul className="space-y-2 pl-6 py-4">
                       {category.items.map((item, itemIndex) => (
@@ -169,7 +182,7 @@ export const Experience: React.FC = () => {
                           transition={{ delay: itemIndex * 0.05 }}
                           className="flex gap-3"
                         >
-                          <span className="text-cyan-400 font-bold flex-shrink-0 mt-1">
+                          <span className="text-champagne font-bold flex-shrink-0 mt-1">
                             •
                           </span>
                           <span className="text-slate-300 leading-relaxed">

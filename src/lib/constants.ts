@@ -42,27 +42,23 @@ export const EXPERIENCE_CATEGORIES = [
 export const ENGINEERING_TOOLKIT = [
   {
     name: "Core Java & JVM",
-    skills: ["Java 21", "Spring Boot", "Project Loom", "JVM Performance", "Garbage Collection"],
+    skills: ["Java 21", "Java Streams", "Multithreading & Concurrency", "CompletableFuture", "Project Loom", "JVM Performance", "Garbage Collection"],
   },
   {
     name: "Spring Ecosystem",
-    skills: ["Spring Cloud", "Spring Data JPA", "Spring Security", "Spring Cloud Gateway", "OpenFeign", "Eureka"],
-  },
-  {
-    name: "System Design",
-    skills: ["Microservices", "API Design", "Caching Strategies", "Database Sharding", "Load Balancing", "SOLID Principles"],
+    skills: ["Spring Cloud", "Spring Data JPA", "Spring Security", "Spring Cloud Gateway", "Spring Batch", "Hibernate", "Flyway", "Liquibase", "Resilience4j", "RESTful APIs", "WebSockets", "OpenAPI / Swagger", "JSON", "Webhook Integrations", "API Design", "OpenFeign", "Eureka"],
   },
   {
     name: "Distributed Systems & Kafka",
-    skills: ["Apache Kafka", "Event Sourcing", "Outbox Pattern", "Saga Pattern", "Change Data Capture", "Stream Processing"],
+    skills: ["Apache Kafka", "Event Sourcing", "Outbox Pattern", "Saga Pattern"],
   },
   {
     name: "Security & Identity",
-    skills: ["OAuth 2.0", "OpenID Connect", "SAML 2.0", "JWT", "RBAC", "HashiCorp Vault", "Cryptography"],
+    skills: ["OAuth 2.0", "OpenID Connect", "SAML 2.0", "JWT", "RBAC", "Idempotency Keys", "Audit Logging", "HashiCorp Vault", "Cryptography"],
   },
   {
     name: "Database Engineering",
-    skills: ["SQL Server", "PostgreSQL", "Query Optimization", "Indexing", "Connection Pooling", "pgvector", "Database Design"],
+    skills: ["SQL Server", "PostgreSQL", "DynamoDB", "NoSQL", "ACID Transactions", "Database Partitioning", "Database Replication", "Deadlock Resolution", "Stored Procedures", "Query Optimization", "Indexing", "Connection Pooling", "pgvector", "Database Design"],
   },
   {
     name: "Full Stack Development",
@@ -70,7 +66,7 @@ export const ENGINEERING_TOOLKIT = [
   },
   {
     name: "AWS & Cloud",
-    skills: ["EC2", "RDS", "S3", "SQS", "CloudWatch", "Docker", "Kubernetes", "Infrastructure as Code"],
+    skills: ["EC2", "RDS", "S3", "SQS", "CloudWatch", "Docker", "Infrastructure as Code"],
   },
   {
     name: "Observability",
@@ -82,7 +78,26 @@ export const ENGINEERING_TOOLKIT = [
   },
   {
     name: "Developer Tools",
-    skills: ["Git", "Docker", "Jenkins", "Maven", "Gradle", "IntelliJ IDEA", "Linux", "Nginx", "Apache"],
+    skills: ["VS Code", "IntelliJ IDEA", "Postman", "DBeaver", "SQL Server Management Studio (SSMS)", "GitHub Actions", "Git", "Docker", "Jenkins", "Maven", "Gradle", "Linux", "Nginx", "Apache"],
+  },
+];
+
+export const SYSTEM_DESIGN_CONCEPTS = [
+  {
+    group: "Reliability & Resilience",
+    topics: ["Availability", "Reliability", "Rate Limiting", "Circuit Breaker Pattern", "Bulkhead Pattern", "Retry with Exponential Backoff", "Dead Letter Queue (DLQ)", "Idempotency Keys", "Single Point of Failure (SPOF)"],
+  },
+  {
+    group: "Data & Consistency",
+    topics: ["Database Design", "Database Replicas", "Database Sharding", "Database Partitioning", "Stored Procedures", "ACID Transactions", "Deadlock Resolution", "CAP Theorem", "Eventual Consistency", "Consistent Hashing", "Write-Through Caching", "Write-Back Caching", "Cache-Aside", "Optimistic Locking", "Pessimistic Locking", "CQRS"],
+  },
+  {
+    group: "Architecture & Communication",
+    topics: ["Scalability", "Load Balancer", "CDN", "API Gateway Pattern", "BFF (Backend for Frontend)", "Strangler Fig Pattern", "Horizontal Scaling", "Vertical Scaling", "Stateless Services", "Stateful Services", "Multi-tenancy Architecture", "Microservices", "Caching", "SOLID"],
+  },
+  {
+    group: "Scalability & Observability",
+    topics: ["Horizontal Scaling", "Vertical Scaling", "Replication", "Correlation IDs", "Distributed Tracing", "Caching"],
   },
 ];
 

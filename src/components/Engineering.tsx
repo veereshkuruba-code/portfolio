@@ -5,7 +5,9 @@ import { motion } from 'framer-motion';
 import { Search } from 'lucide-react';
 import { ENGINEERING_TOOLKIT } from '@/lib/constants';
 import { AnimatedContainer } from '@/components/animations/AnimatedContainer';
+import { SpotlightCard } from '@/components/SpotlightCard';
 import { cn } from '@/lib/cn';
+import { TechnologyIcon } from '@/components/TechnologyBadge';
 
 export const Engineering: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
@@ -32,7 +34,7 @@ export const Engineering: React.FC = () => {
     >
       {/* Background */}
       <div className="absolute inset-0 -z-10 opacity-20">
-        <div className="absolute top-0 left-0 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl" />
+        <div className="absolute top-0 left-0 w-96 h-96 bg-champagne/5 rounded-full blur-3xl" />
       </div>
 
       <AnimatedContainer variant="slideUp" className="mb-16">
@@ -42,7 +44,7 @@ export const Engineering: React.FC = () => {
         <p className="text-lg text-slate-400 mb-6">
           Technologies and expertise acquired through 3 years of enterprise backend engineering
         </p>
-        <div className="w-12 h-1 bg-gradient-to-r from-cyan-500 to-violet-500 rounded-full" />
+        <div className="w-12 h-1 bg-gradient-to-r from-champagne to-espresso rounded-full" />
       </AnimatedContainer>
 
       {/* Search bar */}
@@ -54,7 +56,7 @@ export const Engineering: React.FC = () => {
             placeholder="Search technologies..."
             value={searchQuery}
             onChange={handleSearch}
-            className="w-full pl-12 pr-4 py-3 rounded-xl bg-slate-800/50 border border-slate-700 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-500/50 focus:bg-slate-800 transition-all"
+            className="w-full pl-12 pr-4 py-3 rounded-xl bg-surface-raised/50 border border-hairline text-foreground placeholder-slate-500 focus:outline-none focus:border-champagne/60 focus:ring-1 focus:ring-champagne/20 transition-all"
           />
         </div>
       </AnimatedContainer>
@@ -66,14 +68,10 @@ export const Engineering: React.FC = () => {
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             onClick={() => setSelectedCategory(null)}
-            className={cn(
-              'px-4 py-2 rounded-lg transition-all font-medium',
-              selectedCategory === null
-                ? 'bg-cyan-500 text-dark-900'
-                : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-            )}
+            className={cn('relative isolate rounded-lg px-4 py-2 font-medium transition-colors', selectedCategory === null ? 'text-ink' : 'text-slate-300 hover:text-foreground')}
           >
-            All
+            {selectedCategory === null && <motion.span layoutId="engineering-category" className="absolute inset-0 z-0 rounded-lg bg-button-gold" transition={{ type: 'spring', stiffness: 380, damping: 30 }} />}
+            <span className="relative z-10">All</span>
           </motion.button>
           {ENGINEERING_TOOLKIT.map((category) => (
             <motion.button
@@ -81,14 +79,10 @@ export const Engineering: React.FC = () => {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               onClick={() => setSelectedCategory(category.name)}
-              className={cn(
-                'px-4 py-2 rounded-lg transition-all font-medium text-sm',
-                selectedCategory === category.name
-                  ? 'bg-cyan-500 text-dark-900'
-                  : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-              )}
+              className={cn('relative isolate rounded-lg px-4 py-2 text-sm font-medium transition-colors', selectedCategory === category.name ? 'text-ink' : 'text-slate-300 hover:text-foreground')}
             >
-              {category.name}
+              {selectedCategory === category.name && <motion.span layoutId="engineering-category" className="absolute inset-0 z-0 rounded-lg bg-button-gold" transition={{ type: 'spring', stiffness: 380, damping: 30 }} />}
+              <span className="relative z-10">{category.name}</span>
             </motion.button>
           ))}
         </div>
@@ -106,12 +100,11 @@ export const Engineering: React.FC = () => {
               variant="slideUp"
               delay={index * 0.08}
             >
-              <motion.div
-                layout
-                className="glass-dark rounded-xl p-6 border border-slate-700/50 hover:border-cyan-500/50 transition-all group h-full"
+              <SpotlightCard
+                className="glass-dark rounded-xl p-6 border border-hairline hover:border-champagne/40 transition-all group h-full"
               >
                 {/* Category name */}
-                <h3 className="text-xl font-bold text-slate-100 group-hover:text-cyan-400 transition-colors mb-4">
+                <h3 className="text-xl font-bold text-slate-100 group-hover:text-champagne transition-colors mb-4">
                   {category.name}
                 </h3>
 
@@ -124,8 +117,9 @@ export const Engineering: React.FC = () => {
                       whileInView={{ opacity: 1, scale: 1 }}
                       transition={{ delay: skillIndex * 0.05 }}
                       whileHover={{ scale: 1.05, y: -2 }}
-                      className="px-3 py-1.5 rounded-lg bg-gradient-to-br from-cyan-500/20 to-violet-500/20 text-cyan-300 border border-cyan-500/30 hover:border-cyan-500/60 text-sm font-medium transition-all cursor-default"
+                      className="group inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-gradient-to-br from-champagne/15 to-lavender/10 text-lavender border border-champagne/20 hover:border-champagne/50 text-sm font-medium transition-all cursor-default"
                     >
+                      <TechnologyIcon label={skill} />
                       {skill}
                     </motion.span>
                   ))}
@@ -135,7 +129,7 @@ export const Engineering: React.FC = () => {
                 <p className="text-xs text-slate-500 mt-4 pt-4 border-t border-slate-700/50">
                   {category.skills.length} technologies
                 </p>
-              </motion.div>
+              </SpotlightCard>
             </AnimatedContainer>
           ))}
         </motion.div>
@@ -147,35 +141,6 @@ export const Engineering: React.FC = () => {
         </AnimatedContainer>
       )}
 
-      {/* Summary stats */}
-      <AnimatedContainer variant="slideUp" delay={0.3} className="mt-16">
-        <div className="grid md:grid-cols-3 gap-6">
-          {[
-            {
-              label: 'Technology Categories',
-              value: ENGINEERING_TOOLKIT.length,
-            },
-            {
-              label: 'Total Technologies',
-              value: ENGINEERING_TOOLKIT.reduce((acc, cat) => acc + cat.skills.length, 0),
-            },
-            {
-              label: 'Years of Experience',
-              value: '3+',
-            },
-          ].map((stat, index) => (
-            <div
-              key={index}
-              className="glass rounded-xl p-6 text-center border border-cyan-500/20"
-            >
-              <p className="text-3xl md:text-4xl font-bold text-cyan-400 mb-2">
-                {stat.value}
-              </p>
-              <p className="text-slate-400">{stat.label}</p>
-            </div>
-          ))}
-        </div>
-      </AnimatedContainer>
     </section>
   );
 };

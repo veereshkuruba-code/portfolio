@@ -57,9 +57,20 @@ export const About: React.FC = () => {
               </p>
             </AnimatedContainer>
           ))}
+
+          <AnimatedContainer variant="slideUp" delay={0.4}>
+            <div className="glass-dark rounded-xl border-l-4 border-violet-500 p-6">
+              <h3 className="mb-3 text-sm font-semibold uppercase tracking-wider text-violet-400">
+                Working Philosophy
+              </h3>
+              <p className="text-slate-300 italic leading-relaxed">
+                &ldquo;{aboutContent.philosophy}&rdquo;
+              </p>
+            </div>
+          </AnimatedContainer>
         </div>
 
-        {/* Sidebar - Interests and Philosophy */}
+        {/* Sidebar - Interests */}
         <div className="space-y-8">
           {/* Interests */}
           <AnimatedContainer variant="slideInRight" delay={0.3}>
@@ -87,17 +98,6 @@ export const About: React.FC = () => {
             </div>
           </AnimatedContainer>
 
-          {/* Philosophy */}
-          <AnimatedContainer variant="slideInRight" delay={0.5}>
-            <div className="glass-dark rounded-xl p-6 border-l-4 border-violet-500">
-              <h3 className="text-sm font-semibold text-violet-400 uppercase mb-3 tracking-wider">
-                Working Philosophy
-              </h3>
-              <p className="text-slate-300 italic leading-relaxed">
-                "{aboutContent.philosophy}"
-              </p>
-            </div>
-          </AnimatedContainer>
         </div>
       </div>
     </section>

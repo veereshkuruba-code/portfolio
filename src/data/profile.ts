@@ -17,19 +17,6 @@ export const profileData = {
   },
 };
 
-export const heroKeywords = [
-  "JAVA",
-  "SPRING BOOT",
-  "MICROSERVICES",
-  "KAFKA",
-  "DISTRIBUTED SYSTEMS",
-  "AWS",
-  "REACT",
-  "SPRING AI",
-  "GENERATIVE AI",
-  "SYSTEM DESIGN",
-];
-
 export const aboutContent = {
   heading: "A little about the engineer behind the code.",
   paragraphs: [
